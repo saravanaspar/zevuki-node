@@ -3,7 +3,7 @@
 Send email, read mailboxes and send WhatsApp messages with [Zevuki Connect](https://connect.zevuki.com). No dependencies. Needs Node.js 20 or newer.
 
 ```bash
-npm install github:saravanaspar/zevuki-node
+npm install zevuki
 ```
 
 ## Send an email
