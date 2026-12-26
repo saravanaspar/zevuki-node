@@ -116,6 +116,12 @@ export class Zevuki {
     delete(id: string): Promise<Deleted>
   }
   whatsapp: {
+    get(messageId: string): Promise<{id: string; status: string; error_code?: string | null; [field: string]: unknown}>
+    usage(): Promise<{month_messages: number; remaining: number | null; monthly_limit: number; [field: string]: unknown}>
+    templates(options?: {limit?: number; cursor?: string; sync?: boolean}): Promise<{
+      object: 'list'; data: Array<{id: string; name: string; language: string; status: string; [field: string]: unknown}>
+      has_more?: boolean; next_cursor?: string
+    }>
     send(message: WhatsAppMessage, options?: RequestOptions): Promise<Record<string, unknown> & { id: string }>
   }
   request<T = unknown>(method: string, path: string, body?: unknown, options?: RequestOptions): Promise<T>

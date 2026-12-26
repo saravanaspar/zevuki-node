@@ -1,19 +1,44 @@
 {
   "name": "zevuki",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Send email, read mailboxes and send WhatsApp messages with the Zevuki Connect API.",
-  "keywords": ["zevuki", "email", "email api", "transactional email", "whatsapp", "whatsapp business api", "india"],
+  "keywords": [
+    "zevuki",
+    "email",
+    "email api",
+    "transactional email",
+    "whatsapp",
+    "whatsapp business api",
+    "india"
+  ],
   "homepage": "https://connect.zevuki.com/docs/sdks/",
-  "repository": { "type": "git", "url": "git+https://github.com/saravanaspar/zevuki-node.git" },
-  "bugs": { "url": "https://github.com/saravanaspar/zevuki-node/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saravanaspar/zevuki-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/saravanaspar/zevuki-node/issues"
+  },
   "license": "MIT",
   "author": "B&S Tech Systems Private Limited",
   "type": "module",
   "main": "./index.js",
   "types": "./index.d.ts",
-  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
-  "files": ["index.js", "index.d.ts"],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
   "sideEffects": false,
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test" }
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
 }

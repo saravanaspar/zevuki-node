@@ -60,3 +60,20 @@ test('verifies webhooks', () => {
   assert.throws(() => verifyWebhook(body, headers, secret, { now: now + 600_000 }), /too old/)
   assert.throws(() => verifyWebhook(body, {}, secret), /missing/)
 })
+
+test('WhatsApp status, limits and template pagination use the published routes', async () => {
+  answer = {json:{data:[]}}
+  await zevuki.whatsapp.get('wam_a/b')
+  assert.equal(seen.at(-1).url,'/v1/whatsapp/messages/wam_a%2Fb')
+  await zevuki.whatsapp.usage()
+  assert.equal(seen.at(-1).url,'/v1/whatsapp/usage')
+  await zevuki.whatsapp.templates({limit:15,cursor:'a+b',sync:true})
+  assert.equal(seen.at(-1).url,'/v1/whatsapp/templates?limit=15&cursor=a%2Bb&sync=1')
+  assert.throws(()=>zevuki.whatsapp.templates({limit:101}),RangeError)
+})
+test('HTTP date retry hints and malformed success bodies', async()=>{
+  answer = {status:429, headers:{'retry-after':new Date(Date.now()+60000).toUTCString()},json:{}}
+  await assert.rejects(zevuki.whatsapp.usage(),e=>e.retryAfter>0 && e.retryAfter<=60)
+  answer = {raw:'not JSON'}
+  await assert.rejects(zevuki.whatsapp.usage(),ZevukiError)
+})

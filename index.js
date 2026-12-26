@@ -62,6 +62,18 @@ export class Zevuki {
       delete: (webhookId) => this.request('DELETE', `/v1/webhooks/${id(webhookId)}`),
     }
     this.whatsapp = {
+      get: (messageId) => this.request('GET', `/v1/whatsapp/messages/${id(messageId)}`),
+      usage: () => this.request('GET', '/v1/whatsapp/usage'),
+      templates: ({ limit, cursor, sync = false } = {}) => {
+        const query = new URLSearchParams()
+        if (limit !== undefined) {
+          if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new RangeError('limit must be between 1 and 100')
+          query.set('limit', String(limit))
+        }
+        if (cursor) query.set('cursor', cursor)
+        if (sync) query.set('sync', '1')
+        return this.request('GET', '/v1/whatsapp/templates' + (query.size ? '?' + query : ''))
+      },
       send: (message, options) => this.request('POST', '/v1/whatsapp/messages', message, options),
     }
   }
@@ -85,7 +97,8 @@ export class Zevuki {
     let data
     try { data = text ? JSON.parse(text) : null } catch { data = undefined }
     if (response.ok && data !== undefined) return data
-    const wait = Number(response.headers.get('retry-after'))
+    const retry = response.headers.get('retry-after')
+    const wait = retry && !/^\d+$/.test(retry) ? Math.ceil((Date.parse(retry) - Date.now()) / 1000) : Number(retry)
     throw new ZevukiError(data?.error?.message ?? `Zevuki answered with status ${response.status}.`, {
       code: data?.error?.code, status: response.status, retryAfter: wait > 0 ? wait : undefined,
     })

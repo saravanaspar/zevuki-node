@@ -77,3 +77,14 @@ More in [`examples`](examples). Already using Resend's SDK? [You can keep it](ht
 Report bugs in [issues](https://github.com/saravanaspar/zevuki-node/issues). For your account, write to support@connect.zevuki.com. Report security problems by email, not in an issue: see [Security](https://connect.zevuki.com/security/#report).
 
 MIT licensed. Made by B&S Tech Systems Private Limited, India.
+
+### WhatsApp reporting (0.2.0)
+
+```js
+const status = await zevuki.whatsapp.get(messageId)
+const usage = await zevuki.whatsapp.usage()
+const page = await zevuki.whatsapp.templates({limit: 25})
+if (page.has_more) await zevuki.whatsapp.templates({limit: 25, cursor: page.next_cursor})
+```
+
+Use a full WhatsApp key for reports. Set sync to true to refresh templates from Meta. Retry failed writes only with the same idempotency key and identical input.
